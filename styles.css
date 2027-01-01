@@ -28,7 +28,7 @@
   --text-lg: 20px;
   --text-xl: 24px;
   --text-2xl: clamp(32px, 4vw, 44px);
-  --text-3xl: clamp(44px, 7.2vw, 84px);
+  --text-3xl: clamp(40px, 7.2vw, 84px);
   --leading-tight: 1.05;
   --leading-snug: 1.3;
   --leading-body: 1.6;
@@ -437,17 +437,64 @@ canvas:focus-visible {
 .tuftpad-head h3 { font-size: var(--text-lg); }
 .tuftpad-head p { margin-top: var(--space-1); font-size: var(--text-sm); }
 
+/* Frame is capped by viewport height so the swatches stay in view on short screens */
+.tuftpad-stage {
+  --yarn: var(--yarn-mauve);
+  position: relative;
+  width: 100%;
+  max-width: max(260px, calc(100vh - var(--header-h) - 270px));
+  margin: var(--space-5) auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: var(--space-3) solid var(--color-surface-2);
+}
+.tuftpad-stage:has(canvas:focus-visible) { outline: 2px solid var(--color-text); outline-offset: 3px; }
+
 .tuftpad-canvas {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  margin-top: var(--space-5);
-  border-radius: var(--radius-sm);
-  border: var(--space-3) solid var(--color-surface-2);
-  cursor: crosshair;
+  cursor: none;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
+
+/* Tufting gun */
+.tuftpad-gun {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.22));
+}
+.gun * { stroke-linecap: round; stroke-linejoin: round; }
+.gun-body, .gun-steel, .gun-grip, .gun-motor, .gun-trigger, .gun-cone, .gun-accent, .gun-eye {
+  stroke: var(--color-text);
+  stroke-width: 2.5;
+}
+.gun-body { fill: #FFF6EA; }
+.gun-steel { fill: #C9CDD1; }
+.gun-motor { fill: var(--yarn-denim); }
+.gun-grip { fill: #3A3A3A; }
+.gun-trigger, .gun-accent { fill: var(--yarn-rust); }
+.gun-hub { fill: #FFF6EA; }
+.gun-eye { fill: #FFF6EA; }
+.gun-cone { fill: var(--yarn); }
+.gun-line, .gun-rod, .gun-wrap, .gun-cord, .gun-yarn { fill: none; }
+.gun-line { stroke: var(--color-text); stroke-width: 2; }
+.gun-rod { stroke: var(--color-text); stroke-width: 3; }
+.gun-wrap { stroke: rgba(0, 0, 0, 0.35); stroke-width: 2; }
+.gun-cord { stroke: #3A3A3A; stroke-width: 5; }
+.gun-yarn { stroke: var(--yarn); stroke-width: 3.5; }
+
+.gun.is-tufting .gun-needle { animation: gun-punch 0.09s linear infinite alternate; }
+.gun.is-tufting .gun-shake { animation: gun-shake 0.11s linear infinite alternate; }
+@keyframes gun-punch { from { transform: translateX(0); } to { transform: translateX(14px); } }
+@keyframes gun-shake { from { transform: translate(0, -0.8px); } to { transform: translate(1.6px, 0.8px); } }
 
 .tuftpad-controls {
   display: flex;
@@ -700,6 +747,25 @@ canvas:focus-visible {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+.site-nav a { white-space: nowrap; }
+
+/* iOS gives date inputs an intrinsic width that can overflow the form */
+.field input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; }
+
+/* Finger-sized targets on touch screens */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .swatch span[style] { width: 40px; height: 40px; }
+}
+
+/* Large desktops */
+@media (min-width: 1600px) {
+  :root { --wrap: 1360px; --wrap-narrow: 860px; --text-sm: 15px; --text-base: 17px; --text-lg: 21px; --text-xl: 26px; }
+}
+@media (min-width: 2200px) {
+  :root { --wrap: 1640px; --wrap-narrow: 980px; --text-sm: 17px; --text-base: 20px; --text-lg: 25px; --text-xl: 31px; --text-2xl: 54px; --text-3xl: 104px; }
+}
+
 @media (max-width: 1024px) {
   .how-grid, .why-grid, .visit-grid { gap: var(--space-8); }
   .plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
@@ -720,6 +786,8 @@ canvas:focus-visible {
     padding: var(--space-3) var(--space-6) var(--space-6);
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-line);
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
   }
   .site-nav.is-open { display: flex; }
   .site-nav a:not(.btn) { padding-block: var(--space-5); font-size: var(--text-base); border-bottom: 1px solid var(--color-surface); background: none; }
@@ -728,8 +796,9 @@ canvas:focus-visible {
   .hero { padding-block: var(--space-8) var(--space-9); }
   .hero-grid, .how-grid, .why-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-media { max-width: 560px; width: 100%; margin-inline: auto; }
-  .tuftpad { position: static; max-width: 560px; }
+  .tuftpad { position: static; width: 100%; max-width: 560px; margin-inline: auto; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-cta { grid-column: 1 / -1; aspect-ratio: auto; min-height: 200px; }
 }
 
 @media (max-width: 640px) {
@@ -739,7 +808,7 @@ canvas:focus-visible {
   .lede, .section-intro { font-size: var(--text-base); }
   .cta-row .btn { flex: 1 1 100%; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
-  .gallery-cta { aspect-ratio: auto; min-height: 200px; }
+  .hero-media { min-height: 0; }
   .plan { grid-template-columns: minmax(0, 1fr); }
   .plan > .prices, .plan > .plan-price { grid-column: 1; grid-row: auto; margin-top: var(--space-5); }
   .plan > .btn { margin-top: var(--space-5); }
@@ -749,7 +818,7 @@ canvas:focus-visible {
   .story { padding: var(--space-6) var(--space-5); }
   .tuftpad-controls { flex-direction: column; align-items: flex-start; }
 
-  body { padding-bottom: calc(64px + var(--space-5)); }
+  body { padding-bottom: calc(64px + var(--space-5) + env(safe-area-inset-bottom)); }
   .mobile-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;

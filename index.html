@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tufting Tales Art Studio | Rug tufting workshops in Kharadi, Pune</title>
-  <meta name="description" content="Make your own rug at Tufting Tales, a beginner-friendly rug tufting studio in Kodre Plaza, Kharadi, Pune. Guided two-hour sessions, all materials included, from ₹1,299.">
+  <meta name="description" content="Make your own rug at Tufting Tales, a beginner-friendly rug tufting studio in Kodre Plaza, Kharadi, Pune. Guided two-hour sessions, all materials included, from ₹2,200.">
   <meta property="og:title" content="Tufting Tales Art Studio">
   <meta property="og:description" content="Not just rugs, we create stories. Guided rug tufting sessions in Kharadi, Pune.">
   <meta property="og:image" content="assets/studio-orchid.jpg">
@@ -29,7 +29,7 @@
       "addressCountry": "IN"
     },
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "33" },
-    "priceRange": "₹1,299 – ₹3,999"
+    "priceRange": "₹2,200 – ₹5,500"
   }
   </script>
 </head>
@@ -64,7 +64,7 @@
         <div class="hero-copy">
           <a class="rating" href="https://www.google.com/search?q=Tufting+Tales+Art+Studio+Kharadi+Pune+reviews" target="_blank" rel="noopener">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>
-            <span><strong>5.0</strong> from 33 Google reviews in Kharadi, Pune</span>
+            <span><strong>5.0</strong> from 42 Google reviews in Kharadi, Pune</span>
           </a>
           <h1 class="display">
             <span class="line">Make a rug</span>
@@ -118,9 +118,40 @@
         <div class="tuftpad" id="tuftpad">
           <div class="tuftpad-head">
             <h3>Have a go before you come in</h3>
-            <p>Drag across the stencil to tuft. With a keyboard, use the arrow keys to move and Space to tuft.</p>
+            <p>Press and drag the tufting gun across the stencil. With a keyboard, use the arrow keys to move and Space to tuft.</p>
           </div>
-          <canvas class="tuftpad-canvas" width="480" height="480" tabindex="0" role="img" aria-label="Practice canvas with a flower stencil. Use arrow keys to move and Space to place a tuft."></canvas>
+          <div class="tuftpad-stage">
+            <canvas class="tuftpad-canvas" width="480" height="480" tabindex="0" role="img" aria-label="Practice canvas with a flower stencil. Use arrow keys to move and Space to place a tuft."></canvas>
+            <!-- Tufting gun. Shares the canvas's 480-unit grid; the needle tip sits at 0,0 of .gun -->
+            <svg class="tuftpad-gun" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+              <g class="gun" transform="translate(240 240) rotate(-7)">
+                <g class="gun-shake">
+                  <path class="gun-cord" d="M157 92C160 132 206 118 250 156"/>
+                  <g class="gun-needle">
+                    <path class="gun-steel" d="M0 0L13-3.5H56V3.5H13Z"/>
+                    <path class="gun-yarn" d="M9 0H34"/>
+                  </g>
+                  <path class="gun-rod" d="M25-11H54M25 11H54"/>
+                  <rect class="gun-steel" x="20" y="-17" width="6" height="34" rx="2"/>
+                  <path class="gun-grip" d="M126 20H162L174 86Q175 95 166 95H147Q139 95 138 87Z"/>
+                  <path class="gun-trigger" d="M124 26Q114 36 124 48L131 46L127 26Z"/>
+                  <rect class="gun-motor" x="156" y="-19" width="50" height="38" rx="10"/>
+                  <path class="gun-line" d="M178-9V9M186-9V9M194-9V9"/>
+                  <rect class="gun-body" x="78" y="-24" width="86" height="48" rx="10"/>
+                  <rect class="gun-steel" x="50" y="-18" width="32" height="36" rx="5"/>
+                  <circle class="gun-accent" cx="104" cy="0" r="11"/>
+                  <circle class="gun-hub" cx="104" cy="0" r="3.5"/>
+                  <path class="gun-line" d="M126-8H150M126 0H150M126 8H150"/>
+                  <rect class="gun-grip" x="110" y="-31" width="44" height="8" rx="3"/>
+                  <path class="gun-cone" d="M114-31L123-80Q124-84 128-84H136Q140-84 141-80L150-31Z"/>
+                  <path class="gun-wrap" d="M121-70L143-64M119-58L145-52M117-46L147-40"/>
+                  <path class="gun-yarn" d="M132-84C118-122 70-92 66-24"/>
+                  <path class="gun-yarn" d="M66-20C58-8 46-2 34 0"/>
+                  <circle class="gun-eye" cx="66" cy="-22" r="5"/>
+                </g>
+              </g>
+            </svg>
+          </div>
           <div class="tuftpad-controls">
             <fieldset class="swatches">
               <legend class="visually-hidden">Yarn colour</legend>
@@ -164,15 +195,16 @@
     <section class="section" id="sessions" aria-labelledby="sessions-title">
       <div class="wrap">
         <h2 id="sessions-title" class="h2">Something for every kind of plan</h2>
-        <p class="section-intro">Come solo, bring your people, or let us make the rug for you. Every session includes guidance, all materials, refreshments and the finished rug to take home.</p>
+        <p class="section-intro">Come solo, share a rug with someone, or let us make the rug for you. Every session includes guidance, all materials, refreshments and the finished rug to take home.</p>
 
         <div class="plans">
           <article class="plan">
             <h3>On your own</h3>
             <p class="plan-note">A quiet evening with a gun and a frame to yourself.</p>
             <dl class="prices">
-              <div><dt>Small, 12 × 12 in</dt><dd>₹1,999</dd></div>
-              <div><dt>Medium, 18 × 18 in</dt><dd>₹2,499</dd></div>
+              <div><dt>Small, 12 × 12 in</dt><dd>₹2,200</dd></div>
+              <div><dt>Medium, 18 × 18 in</dt><dd>₹3,000</dd></div>
+              <div><dt>Large, 24 × 24 in</dt><dd>₹5,000</dd></div>
             </dl>
             <a class="btn btn-secondary" href="#book" data-plan="Solo">Book solo</a>
           </article>
@@ -181,20 +213,10 @@
             <h3>Two of you, one rug</h3>
             <p class="plan-note">Share a frame with a partner, friend or parent and take turns on the gun.</p>
             <dl class="prices">
-              <div><dt>Medium, 18 × 18 in</dt><dd>₹2,999</dd></div>
-              <div><dt>Large, 24 × 24 in</dt><dd>₹3,999</dd></div>
+              <div><dt>Medium, 18 × 18 in</dt><dd>₹4,000</dd></div>
+              <div><dt>Large, 24 × 24 in</dt><dd>₹5,500</dd></div>
             </dl>
             <a class="btn btn-secondary" href="#book" data-plan="Sharing">Book for two</a>
-          </article>
-
-          <article class="plan">
-            <h3>Groups of three or more</h3>
-            <p class="plan-note">Birthdays, team outings and friend groups. Everyone makes their own piece.</p>
-            <dl class="prices">
-              <div><dt>Extra small, 8 × 8 in</dt><dd>₹1,299 <small>per person</small></dd></div>
-              <div><dt>Laptop rug</dt><dd>₹1,599 <small>per person</small></dd></div>
-            </dl>
-            <a class="btn btn-secondary" href="#book" data-plan="Group">Plan a group visit</a>
           </article>
 
           <article class="plan plan-custom">
@@ -303,7 +325,6 @@
                 <option value="">Choose one</option>
                 <option>Solo</option>
                 <option>Sharing</option>
-                <option>Group</option>
                 <option>Custom order</option>
               </select>
               <p class="field-error" id="f-plan-err"></p>

@@ -181,19 +181,72 @@
       };
     }
 
+    /* Tufting gun: the needle tip follows the pointer. The body leans and
+       mirrors so it stays inside the frame near the edges. */
+    const stage = root.querySelector(".tuftpad-stage");
+    const gun = root.querySelector(".gun");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const tip = { x: SIZE / 2, y: SIZE / 2 };
+    let side = 1;      // 1: body to the right of the needle, -1: to the left
+    let sideNow = 1;   // eased towards `side`
+    let frame = 0;
+    let burst = 0;
+
+    function paintGun() {
+      frame = 0;
+      sideNow = calm.matches || Math.abs(side - sideNow) < 0.02 ? side : sideNow + (side - sideNow) * 0.28;
+      const lean = 18 - 50 * (tip.y / SIZE);
+      gun.setAttribute("transform", `translate(${tip.x} ${tip.y}) scale(${sideNow} 1) rotate(${lean})`);
+      if (sideNow !== side) frame = requestAnimationFrame(paintGun);
+    }
+
+    function moveGun(x, y) {
+      tip.x = Math.min(SIZE, Math.max(0, x));
+      tip.y = Math.min(SIZE, Math.max(0, y));
+      if (tip.x > SIZE * 0.58) side = -1;
+      else if (tip.x < SIZE * 0.42) side = 1;
+      if (!frame) frame = requestAnimationFrame(paintGun);
+    }
+
+    function gunToPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scale = SIZE / rect.width;
+      moveGun((e.clientX - rect.left) * scale, (e.clientY - rect.top) * scale);
+    }
+
+    const gunToCell = () => moveGun((cursor.x + 0.5) * CELL, (cursor.y + 0.5) * CELL);
+
+    function runGun(on) {
+      clearTimeout(burst);
+      gun.classList.toggle("is-tufting", on);
+    }
+
+    // Keyboard tufts are single stitches, so run the gun briefly for each.
+    function pulseGun() {
+      runGun(true);
+      burst = setTimeout(() => runGun(false), 220);
+    }
+
+    const threadGun = () => stage.style.setProperty("--yarn", colour);
+
     let drawing = false;
     let last = null;
 
     canvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
       drawing = true;
-      showCursor = false;
+      if (showCursor) { showCursor = false; render(); }
       canvas.setPointerCapture(e.pointerId);
+      gunToPointer(e);
+      runGun(true);
       last = toGrid(e);
       tuftAt(last.x, last.y, 1);
       updateStatus();
     });
 
     canvas.addEventListener("pointermove", (e) => {
+      if (!e.isPrimary) return;
+      gunToPointer(e);
       if (!drawing) return;
       const p = toGrid(e);
       const steps = Math.max(Math.abs(p.x - last.x), Math.abs(p.y - last.y), 1);
@@ -208,11 +261,22 @@
       updateStatus();
     });
 
-    const stop = () => { drawing = false; last = null; };
+    const stop = (e) => {
+      if (!e.isPrimary) return;
+      drawing = false;
+      last = null;
+      runGun(false);
+    };
     canvas.addEventListener("pointerup", stop);
     canvas.addEventListener("pointercancel", stop);
 
-    canvas.addEventListener("focus", () => { showCursor = true; render(); });
+    canvas.addEventListener("focus", () => {
+      // Only keyboard focus needs the cell marker; the gun is enough for pointers.
+      if (!canvas.matches(":focus-visible")) return;
+      showCursor = true;
+      gunToCell();
+      render();
+    });
     canvas.addEventListener("blur", () => { showCursor = false; render(); });
 
     canvas.addEventListener("keydown", (e) => {
@@ -221,13 +285,16 @@
         e.preventDefault();
         const [dx, dy] = moves[e.key];
         cursor = { x: Math.min(N - 1, Math.max(0, cursor.x + dx)), y: Math.min(N - 1, Math.max(0, cursor.y + dy)) };
-        if (e.shiftKey) tuftAt(cursor.x, cursor.y, 0);
+        gunToCell();
+        if (e.shiftKey) { tuftAt(cursor.x, cursor.y, 0); pulseGun(); }
         showCursor = true;
         render();
         updateStatus();
       } else if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
+        gunToCell();
         tuftAt(cursor.x, cursor.y, 0);
+        pulseGun();
         render();
         updateStatus();
         const inside = stencilSet.has(cursor.y * N + cursor.x);
@@ -236,7 +303,7 @@
     });
 
     root.querySelectorAll('input[name="yarn"]').forEach((input) => {
-      input.addEventListener("change", () => { colour = input.value; });
+      input.addEventListener("change", () => { colour = input.value; threadGun(); });
     });
 
     clearBtn.addEventListener("click", () => {
@@ -247,7 +314,9 @@
       canvas.focus();
     });
 
+    threadGun();
     render();
+    paintGun();
   }
 
   /* ---------- Booking form ---------- */
